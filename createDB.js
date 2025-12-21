@@ -1,4 +1,11 @@
 const { MongoClient } = require('mongodb');
+var data = require("./data.js").data;
+
+console.log("Данные о компьютерных мышах:");
+console.log(data);
+
+// Остальной код пока закомментируем для теста
+/* const { MongoClient } = require('mongodb');
 
 // Connection URL
 const url = 'mongodb://localhost:27017';
@@ -28,4 +35,4 @@ async function main() {
 main()
     .then(console.log)
     .catch(console.error)
-    .finally(() => client.close());
+    .finally(() => client.close()); */
