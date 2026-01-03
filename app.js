@@ -5,7 +5,8 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost/miceDB');
-var session = require("express-session"); 
+var session = require("express-session");
+var MongoStore = require('connect-mongo')(session);
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -25,11 +26,12 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-    secret: "ComputerMice", 
-    cookie:{maxAge:60*1000},
+    secret: "ComputerMice",
+    cookie: { maxAge: 60*1000 }, 
     proxy: true,
     resave: true,
-    saveUninitialized: true
+    saveUninitialized: true,
+    store: new MongoStore({ mongooseConnection: mongoose.connection })
 }));
 
 app.use('/', indexRouter);
