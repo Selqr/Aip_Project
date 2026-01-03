@@ -9,7 +9,7 @@ var session = require("express-session");
 var MongoStore = require('connect-mongo')(session);
 
 var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/user.js');
+var usersRouter = require('./routes/users');
 var miceRouter = require('./routes/mice');
 
 var app = express();
